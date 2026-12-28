@@ -1,0 +1,146 @@
+:root {
+  --ekran: #14110d;
+  --bursztyn: #ffb52e;
+  --slupek: #c98500;
+  --bezpieczna: #3987e5;
+  --grozna: #d55181;
+  --jasny: #f1ede4;
+  --przygaszony: #b9b2a4;
+  --tusz: #1d2125;
+  --stal: #c3c8cc;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 24px 12px;
+  background: #4b5157;
+  color: var(--tusz);
+  font: 17px/1.45 "DIN Alternate", Bahnschrift, "Segoe UI", system-ui, sans-serif;
+}
+h1, h2, p, dl, dd, ul { margin: 0; padding: 0; }
+h1 { font-size: 1.35rem; text-align: center; }
+h2 { font-size: 1.1rem; }
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+:focus-visible { outline: 3px solid #0b57c4; outline-offset: 3px; }
+
+.panel {
+  position: relative;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 34px 40px 40px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 26px;
+  border-radius: 14px;
+  border: 1px solid #8b9196;
+  background:
+    repeating-linear-gradient(90deg, rgb(255 255 255 / .09) 0 1px, transparent 1px 3px, rgb(0 0 0 / .03) 3px 4px, transparent 4px 7px),
+    linear-gradient(170deg, #d6dadd, var(--stal) 45%, #b4babf);
+  box-shadow: inset 0 1px 0 #fff, 0 12px 34px rgb(0 0 0 / .4);
+}
+.sruba {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: linear-gradient(45deg, transparent 44%, #555b60 44% 56%, transparent 56%), radial-gradient(circle at 35% 30%, #f2f4f5, #868c91);
+  box-shadow: 0 1px 2px rgb(0 0 0 / .5);
+}
+.lg { top: 12px; left: 12px; } .pg { top: 12px; right: 12px; }
+.ld { bottom: 12px; left: 12px; } .pd { bottom: 12px; right: 12px; }
+
+.wyswietlacz, .tabliczka {
+  padding: 20px;
+  border-radius: 8px;
+  background: var(--ekran);
+  color: var(--jasny);
+  box-shadow: inset 0 3px 12px #000, 0 1px 0 rgb(255 255 255 / .7);
+}
+.wyswietlacz-gora, .raport-gora { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; }
+.lampka-pokazu { padding: 2px 10px; border-radius: 4px; background: var(--bursztyn); color: #1d1503; font-weight: 700; }
+.odczyt { display: flex; align-items: center; justify-content: center; gap: 5%; margin: 20px 0 14px; }
+.cyfry { width: 78%; max-width: 500px; }
+.strzalka { width: 12%; max-width: 62px; fill: #3a2c12; }
+.strzalka.jedzie { fill: var(--bursztyn); animation: jazda 2.4s ease-in-out infinite; }
+.zapalony { fill: var(--bursztyn); }
+.zgaszony { fill: #261d0e; }
+.opis-odczytu { text-align: center; font-size: 1.15rem; }
+@keyframes jazda { 50% { transform: translateY(6px); opacity: .6; } }
+
+.awaria { padding: 12px 16px; border-radius: 6px; background: #5c1616; color: #fff; }
+
+.sterowanie { display: grid; justify-items: center; gap: 18px; }
+.ostrzezenie { padding: 8px 16px; border: 2px solid #1d1503; border-radius: 4px; background: #ffc93d; color: #1d1503; font-weight: 700; text-align: center; }
+.glowny {
+  width: 210px;
+  height: 210px;
+  padding: 24px;
+  border-radius: 50%;
+  border: 9px solid #90979d;
+  background: radial-gradient(circle at 50% 32%, #fff7e2, #ffd37a 62%, #eeb03c);
+  color: #2b1d00;
+  font-size: 1.55rem;
+  font-weight: 700;
+  line-height: 1.15;
+  box-shadow: 0 0 0 2px #5f666c, 0 7px 14px rgb(0 0 0 / .4), 0 0 26px rgb(255 190 70 / .55);
+  transition: transform .1s;
+}
+.glowny:hover:enabled { filter: brightness(1.05); }
+.glowny:active:enabled { transform: translateY(3px) scale(.985); }
+.glowny:disabled { background: #dcdfe1; color: #50565b; box-shadow: 0 0 0 2px #7b8287; }
+.reczny { display: grid; gap: 6px; }
+.reczny div { display: flex; flex-wrap: wrap; gap: 10px; }
+.reczny input, select { min-height: 46px; padding: 6px 12px; border: 1px solid #62696f; border-radius: 6px; background: #fff; color: var(--tusz); }
+.maly {
+  min-height: 46px;
+  padding: 8px 20px;
+  border-radius: 23px;
+  border: 2px solid #6a7177;
+  background: linear-gradient(#fafbfb, #d9dddf);
+  color: var(--tusz);
+  font-weight: 700;
+  box-shadow: 0 2px 4px rgb(0 0 0 / .3);
+}
+.maly:active:enabled { transform: translateY(2px); box-shadow: none; }
+.maly:disabled { background: #d3d7da; color: #50565b; box-shadow: none; }
+.komunikat { min-height: 1.5em; text-align: center; font-weight: 700; }
+.komunikat.blad { color: #8a1111; }
+.pokaz { justify-self: center; }
+
+.odczyt-wykresu { margin: 6px 0 14px; color: var(--przygaszony); }
+.wykres { display: grid; grid-template-columns: repeat(24, minmax(0, 1fr)); row-gap: 18px; }
+.godzina { display: grid; gap: 6px; padding: 0 1px; border: 0; background: none; color: var(--jasny); }
+.szyb { height: 170px; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; border-bottom: 1px solid #6b6355; }
+.slupek { width: 72%; max-width: 20px; border-radius: 4px 4px 0 0; background: var(--slupek); }
+.wartosc { font-size: .9rem; font-weight: 700; }
+.pietro { display: grid; place-items: center; justify-self: center; width: 100%; max-width: 30px; aspect-ratio: 1; border-radius: 50%; border: 2px solid #7d766a; font-size: .8rem; }
+.godzina:hover .szyb, .godzina[aria-pressed="true"] .szyb { background: #2a251d; }
+.godzina[aria-pressed="true"] .pietro { background: var(--jasny); color: var(--ekran); }
+.bezpieczna .slupek, .probka.bezpieczna { background: var(--bezpieczna); }
+.grozna .slupek, .probka.grozna { background: var(--grozna); }
+.bezpieczna .pietro { border-color: var(--bezpieczna); border-width: 3px; }
+.grozna .pietro { border-color: var(--grozna); border-width: 3px; }
+.legenda { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 14px; list-style: none; }
+.probka { display: inline-block; width: 12px; height: 12px; margin-right: 8px; border-radius: 3px; }
+
+.raport-gora { margin-bottom: 16px; }
+.raport { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.raport dt { color: var(--przygaszony); }
+.raport dd { font-size: 1.35rem; font-weight: 700; line-height: 1.25; }
+.raport small { display: block; margin-top: 4px; font-size: .95rem; font-weight: 400; }
+.zalecenie { margin-top: 18px; padding-top: 14px; border-top: 1px solid #4a4438; font-size: 1.15rem; }
+
+@media (max-width: 620px) {
+  body { padding: 0; }
+  .panel { padding: 36px 16px 44px; border-radius: 0; border: 0; }
+  .wyswietlacz, .tabliczka { padding: 16px 12px; }
+  .wykres { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .szyb { height: 110px; }
+  .raport { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
